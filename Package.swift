@@ -20,7 +20,8 @@ let package = Package(
             cxxSettings: [
                 .headerSearchPath("."),
                 .headerSearchPath("../../TagLib.xcframework/ios-arm64/Headers"),
-                .headerSearchPath("../../TagLib.xcframework/ios-arm64/Headers/taglib/toolkit")
+                .headerSearchPath("../../TagLib.xcframework/ios-arm64/Headers/taglib/toolkit"),
+                .headerSearchPath("../../TagLib.xcframework/ios-arm64/Headers/taglib")
             ],
             linkerSettings: [
                 .linkedLibrary("c++"),
