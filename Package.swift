@@ -8,24 +8,19 @@ let package = Package(
         .macOS(.v10_15)
     ],
     products: [
-        .library(
-            name: "TagLibSwift",
-            targets: ["TagLibSwift"]
-        ),
+        .library(name: "TagLibSwift", targets: ["TagLibSwift"]),
     ],
     dependencies: [],
     targets: [
-        .binaryTarget(
-            name: "TagLib",
-            path: "TagLib.xcframework"
-        ),
+        .binaryTarget(name: "TagLib", path: "TagLib.xcframework"),
         .target(
             name: "TagLibCBridge",
             dependencies: ["TagLib"],
             path: "Sources/TagLibCBridge",
             cxxSettings: [
                 .headerSearchPath("."),
-                .headerSearchPath("../TagLib.xcframework/Headers")
+                .headerSearchPath("../TagLib.xcframework/Headers"),
+                .headerSearchPath("../TagLib.xcframework/Headers/taglib/toolkit")
             ],
             linkerSettings: [
                 .linkedLibrary("c++"),
@@ -41,9 +36,7 @@ let package = Package(
             name: "TagLibSwiftTests",
             dependencies: ["TagLibSwift"],
             path: "Tests/TagLibSwiftTests",
-            resources: [
-                .process("Resources")
-            ]
+            resources: [.process("Resources")]
         )
     ],
     cxxLanguageStandard: .cxx17
