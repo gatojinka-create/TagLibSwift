@@ -25,8 +25,7 @@ let package = Package(
             path: "Sources/TagLibCBridge",
             cxxSettings: [
                 .headerSearchPath("."),
-                .headerSearchPath("../TagLib.xcframework/Headers"),
-                .unsafeFlags(["-std=c++17"])
+                .headerSearchPath("../TagLib.xcframework/Headers")
             ],
             linkerSettings: [
                 .linkedLibrary("c++"),
@@ -46,5 +45,6 @@ let package = Package(
                 .process("Resources")
             ]
         )
-    ]
-) 
+    ],
+    cxxLanguageStandard: .cxx17
+)
