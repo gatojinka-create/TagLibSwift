@@ -19,8 +19,8 @@ let package = Package(
             path: "Sources/TagLibCBridge",
             cxxSettings: [
                 .headerSearchPath("."),
-                .headerSearchPath("../../TagLib.xcframework/Headers"),
-                .headerSearchPath("../../TagLib.xcframework/Headers/taglib/toolkit")
+                .headerSearchPath("../../TagLib.xcframework/ios-arm64/Headers"),
+                .headerSearchPath("../../TagLib.xcframework/ios-arm64/Headers/taglib/toolkit")
             ],
             linkerSettings: [
                 .linkedLibrary("c++"),
