@@ -30,7 +30,7 @@
 #include "taglib_export.h"
 #include "tag.h"
 #include "mpegproperties.h"
-#include "id3v2.h"
+#include "id3v2/id3v2.h"
 
 namespace TagLib {
 
