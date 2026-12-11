@@ -15,7 +15,9 @@ let package = Package(
         .binaryTarget(name: "TagLib", path: "TagLib.xcframework"),
         .target(
             name: "TagLibCBridge",
-            dependencies: ["TagLib"],
+            dependencies: [
+                .target(name: "TagLib")
+            ],
             path: "Sources/TagLibCBridge",
             cxxSettings: [
                 .headerSearchPath("."),
@@ -30,7 +32,10 @@ let package = Package(
         ),
         .target(
             name: "TagLibSwift",
-            dependencies: ["TagLibCBridge", "TagLib"],
+            dependencies: [
+                .target(name: "TagLibCBridge"),
+                .target(name: "TagLib")
+            ],
             path: "Sources/TagLibSwift"
         ),
         .testTarget(
