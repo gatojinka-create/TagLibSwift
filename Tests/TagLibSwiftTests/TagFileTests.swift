@@ -115,6 +115,24 @@ final class TagFileTests: XCTestCase {
         XCTAssertEqual(newFile.track, newTrack)
     }
     
+    func testUnicodeMetadataRoundTrip() throws {
+        let tempFile = FileManager.default.temporaryDirectory
+            .appendingPathComponent("taglib-unicode-\\(UUID().uuidString).mp3")
+        try FileManager.default.copyItem(at: testFileURL, to: tempFile)
+        defer { try? FileManager.default.removeItem(at: tempFile) }
+
+        let expectedTitle = "夜明け — café 🎧"
+        let expectedArtist = "宇多田ヒカル"
+        let writer = try TagFile(path: tempFile.path)
+        writer.title = expectedTitle
+        writer.artist = expectedArtist
+        try writer.save()
+
+        let reader = try TagFile(path: tempFile.path)
+        XCTAssertEqual(reader.title, expectedTitle)
+        XCTAssertEqual(reader.artist, expectedArtist)
+    }
+
     // MARK: - Error Handling Tests
     
     func testInvalidFileOperations() {
