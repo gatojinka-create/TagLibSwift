@@ -84,25 +84,25 @@ int taglib_file_is_valid(TagLib_File* file) {
 
 const char* taglib_file_get_title(TagLib_File* file) {
     if (!file || !file->tag) { set_error("Invalid file handle"); return ""; }
-    file->title = file->tag->title().to8Bit();
+    file->title = file->tag->title().to8Bit(true);
     return file->title.c_str();
 }
 
 const char* taglib_file_get_artist(TagLib_File* file) {
     if (!file || !file->tag) { set_error("Invalid file handle"); return ""; }
-    file->artist = file->tag->artist().to8Bit();
+    file->artist = file->tag->artist().to8Bit(true);
     return file->artist.c_str();
 }
 
 const char* taglib_file_get_album(TagLib_File* file) {
     if (!file || !file->tag) { set_error("Invalid file handle"); return ""; }
-    file->album = file->tag->album().to8Bit();
+    file->album = file->tag->album().to8Bit(true);
     return file->album.c_str();
 }
 
 const char* taglib_file_get_genre(TagLib_File* file) {
     if (!file || !file->tag) { set_error("Invalid file handle"); return ""; }
-    file->genre = file->tag->genre().to8Bit();
+    file->genre = file->tag->genre().to8Bit(true);
     return file->genre.c_str();
 }
 
@@ -118,22 +118,22 @@ unsigned int taglib_file_get_track(TagLib_File* file) {
 
 void taglib_file_set_title(TagLib_File* file, const char* title) {
     if (!file || !file->tag) { set_error("Invalid file handle"); return; }
-    file->tag->setTitle(title);
+    file->tag->setTitle(TagLib::String(title, TagLib::String::UTF8));
 }
 
 void taglib_file_set_artist(TagLib_File* file, const char* artist) {
     if (!file || !file->tag) { set_error("Invalid file handle"); return; }
-    file->tag->setArtist(artist);
+    file->tag->setArtist(TagLib::String(artist, TagLib::String::UTF8));
 }
 
 void taglib_file_set_album(TagLib_File* file, const char* album) {
     if (!file || !file->tag) { set_error("Invalid file handle"); return; }
-    file->tag->setAlbum(album);
+    file->tag->setAlbum(TagLib::String(album, TagLib::String::UTF8));
 }
 
 void taglib_file_set_genre(TagLib_File* file, const char* genre) {
     if (!file || !file->tag) { set_error("Invalid file handle"); return; }
-    file->tag->setGenre(genre);
+    file->tag->setGenre(TagLib::String(genre, TagLib::String::UTF8));
 }
 
 void taglib_file_set_year(TagLib_File* file, unsigned int year) {
